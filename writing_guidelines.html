@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Collaborative Development Guideline – Luma Development Reference</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./testing_guidelines.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./writing_guidelines.html">Collaborative Development Guideline</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/epistem_logo_color.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/epistem_logo_color.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Luma Development Reference</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://epistem.io/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
+    <a href="./files/visio_bootcamp.pdf" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About Luma</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./writing_guidelines.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Collaborative Development Guideline</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./testing_guidelines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Testing Guideline for Developers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">General Development Settings</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python_setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python Environment Setup</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ee_init.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Earth Engine Initialization and Authentication</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./helpers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Helpers</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Luma Modules</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_data_acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Acquisition of Near-Cloud-Free Satellite Imagery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_classification_scheme.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">LULC Classification Scheme</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_sample_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sample Data Generation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_sample_data_quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Sample Data Quality Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placeholders/module05_placeholder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Predictor Introduction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">LULC Map Generation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07_accuracy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Thematic Accuracy Assessment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placeholders/module08_placeholder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Post Classification Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#about-the-three-stream-approach" id="toc-about-the-three-stream-approach" class="nav-link active" data-scroll-target="#about-the-three-stream-approach">About the Three-Stream Approach</a>
+  <ul class="collapse">
+  <li><a href="#steps-of-the-three-stream-approach" id="toc-steps-of-the-three-stream-approach" class="nav-link" data-scroll-target="#steps-of-the-three-stream-approach">Steps of the Three-Stream Approach</a></li>
+  </ul></li>
+  <li><a href="#the-braindump" id="toc-the-braindump" class="nav-link" data-scroll-target="#the-braindump">The “Braindump”</a></li>
+  <li><a href="#version-control" id="toc-version-control" class="nav-link" data-scroll-target="#version-control">Version Control</a>
+  <ul class="collapse">
+  <li><a href="#repositories" id="toc-repositories" class="nav-link" data-scroll-target="#repositories">Repositories</a></li>
+  <li><a href="#branches" id="toc-branches" class="nav-link" data-scroll-target="#branches">Branches</a></li>
+  <li><a href="#pull-requests-prs" id="toc-pull-requests-prs" class="nav-link" data-scroll-target="#pull-requests-prs">Pull-Requests (PRs)</a></li>
+  <li><a href="#contributors-roles" id="toc-contributors-roles" class="nav-link" data-scroll-target="#contributors-roles">Contributor’s Roles</a></li>
+  <li><a href="#security-and-secrets" id="toc-security-and-secrets" class="nav-link" data-scroll-target="#security-and-secrets">Security and Secrets</a></li>
+  <li><a href="#licensing" id="toc-licensing" class="nav-link" data-scroll-target="#licensing">Licensing</a></li>
+  <li><a href="#releases" id="toc-releases" class="nav-link" data-scroll-target="#releases">Releases</a></li>
+  </ul></li>
+  <li><a href="#the-development-reference" id="toc-the-development-reference" class="nav-link" data-scroll-target="#the-development-reference">The Development Reference</a>
+  <ul class="collapse">
+  <li><a href="#writing-guidelines-for-the-development-reference" id="toc-writing-guidelines-for-the-development-reference" class="nav-link" data-scroll-target="#writing-guidelines-for-the-development-reference">Writing Guidelines for the Development Reference</a></li>
+  </ul></li>
+  <li><a href="#python-method-writing-convention" id="toc-python-method-writing-convention" class="nav-link" data-scroll-target="#python-method-writing-convention">Python Method Writing Convention</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Collaborative Development Guideline</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="about-the-three-stream-approach" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-three-stream-approach">About the Three-Stream Approach</h2>
+<ul>
+<li><strong>What is the three-stream approach?</strong></li>
+</ul>
+<p>The three-stream approach is a workflow that separates brainstorming, design, and implementation into clear yet connected streams. Each stage of development has its own dedicated space, allowing for a structured and transparent decision-making and implementation process throughout the development cycle instead of mixing ideas, references, and implementations in scattered places.</p>
+<ul>
+<li><strong>Why the three-stream approach?</strong></li>
+</ul>
+<p>The approach intends to solve a common problem in collaborative software development: ideas were discussed in one place, decisions were written somewhere else, and code evolved on its own, making it hard to tell what was current or why something changed. Someone working a week later or in a different time zone would often re-solve the same problem or unknowingly work against an outdated assumption.</p>
+<p>The three-stream approach keeps context visible through <a href="https://handbook.gitlab.com/handbook/company/culture/all-remote/asynchronous/">asynchronous communication</a>, so work stays aligned even when people are not in the same place or working at the same time.</p>
+<ul>
+<li><p><strong>What are the three streams?</strong></p>
+<ul>
+<li><p>The “Braindump” (on Notion)</p>
+<p>This is where ideas start. We use this Braindump to record all notes and discussions regarding future developments and improvements of the Luma Geospatial Engine. Nothing here is final and things are allowed to change or be discarded.</p></li>
+<li><p>The “Development Reference” (using Quarto)</p>
+<p>This is where ideas become decisions. Content here is structured and stable enough for developers to refer to. It provides shared context so contributors can understand past decisions, even if they were not part of the original discussion.</p></li>
+<li><p>The “Code Implementation” (Luma Geospatial Engine Python package)</p>
+<p>The Luma Geospatial Engine is the final implementation of the development, in the form of a Python-based package that powers the Luma platform.</p></li>
+</ul>
+<p>Both the Development Reference and Code Implementation are hosted on GitHub for version control.</p></li>
+</ul>
+<section id="steps-of-the-three-stream-approach" class="level3">
+<h3 class="anchored" data-anchor-id="steps-of-the-three-stream-approach">Steps of the Three-Stream Approach</h3>
+<ol type="1">
+<li><p>Start by writing your comments in the <strong>Braindump</strong> under the relevant section. Tag the person you want to discuss with so your input is visible and does not get missed.</p>
+<ul>
+<li>If someone disagrees with your comment, add the topic to the <strong>To-Settle</strong> list. Use the page to write down the key arguments so they can be discussed efficiently in a meeting. Once the disagreement is resolved, move the topic to <strong>Work in Progress</strong>.</li>
+<li>If there is no disagreement, you can add the topic directly to <strong>Work in Progress</strong>.</li>
+</ul></li>
+<li><p>For agreed development work, create a new branch in <strong>luma-dr</strong> and document the proposed changes there.</p></li>
+<li><p>Next, open a pull request in <strong>luma-dr</strong> from your new branch to the main branch. <strong>Pull requests are reviewed during regular pull request meetings, where changes are either accepted or rejected.</strong></p></li>
+<li><p>Once changes are merged into the main branch of <strong>luma-dr</strong>, contributors can begin implementing them in <strong>luma-stack</strong>. Implementation should always start from a new branch.</p></li>
+<li><p>Submit a pull request on <strong>luma-stack</strong> to propose your changes for review at the next pull request meeting. If needed, also submit a pull request on <strong>luma-dr</strong> to update the documentation describing the changes.</p></li>
+<li><p>During each pull request meeting, the team will:</p>
+<ul>
+<li>Review and accept pull requests in <strong>luma-stack</strong> that implement previously approved changes</li>
+<li>Update <strong>luma-dr</strong> based on approved pull requests</li>
+<li>Review new pull requests in <strong>luma-dr</strong> proposed for future updates</li>
+</ul></li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For more reference on the workflow (including a case example), refer to <a href="https://icrafcifor.sharepoint.com/:p:/r/sites/EPISTEM/Shared%20Documents/EPISTEM%20Consortium/4%20Events/2025111721_BootcampEpistem/epistem_bootcamp_2026.pptx?d=w7c7fb473330a437e9835326eba440760&amp;csf=1&amp;web=1&amp;e=ZdhbnG">this</a> slide presented during the Bootcamp.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="the-braindump" class="level2">
+<h2 class="anchored" data-anchor-id="the-braindump">The “Braindump”</h2>
+<p>The Braindump serves as the central hub for refining ideas and discussions related to Luma’s development prior to their formal inclusion in the Development Reference. It contains organized pages that ensure alignment with the current Development Reference, along with sections dedicated to other discussion topics.</p>
+<ul>
+<li><p><strong>Structured pages for Luma Geospatial Engine development</strong></p>
+<ul>
+<li><p>The content of each page in this section reflects the latest version of the Development Reference (i.e., the <code>main</code> branch of luma-dr).</p></li>
+<li><p>Ideas and discussions can be provided by commenting on the related section of each page. <strong>Tag the relevant person in the comment to ensure the comment is read by others.</strong></p></li>
+<li><p>The comments will be resolved in two cases:</p>
+<ul>
+<li>No follow-up is needed after the discussion.</li>
+<li>The follow-up has been listed in the <strong>Work in Progress</strong> or <strong>To-Settle</strong> section.</li>
+</ul></li>
+</ul></li>
+<li><p><strong>Structured pages for Luma User Interface development</strong></p>
+<p>This section is a database dedicated to the implementation details of the Luma User Interface.</p></li>
+<li><p><strong>To-Settle</strong></p>
+<ul>
+<li>This section is dedicated to listing topics that arise from disagreements among multiple people in the comments on the <strong>Structured pages for Luma Geospatial Engine development</strong> and that require further discussion or a decision before updates are documented in the Development Reference.</li>
+<li>The disagreement should be briefly described inside the page.</li>
+<li>Choose an urgency level of the conflict to determine if the meeting should be scheduled as soon as possible.</li>
+<li>Once the conflict is settled, the issue can either be moved to be listed in the <strong>Work in Progress</strong> or dismissed.</li>
+</ul></li>
+<li><p><strong>Work in Progress</strong></p>
+<ul>
+<li>This section is dedicated for tracking ongoing tasks related to Luma Geospatial Engine updates.</li>
+<li>Each task goes through several stages of development according to the contribution workflow. The stage at which an issue is currently is noted in the <strong>Completion status</strong> column.</li>
+</ul></li>
+<li><p><strong>Unresolved issues from Pull Request approvals</strong></p>
+<p>This section records issues or feedback that emerged during the pull request review process and need additional work or clarification before approval.</p></li>
+<li><p><strong>Meeting Notes</strong></p>
+<p>A collection of notes, summaries, and key decisions from meetings related to Luma’s development activities.</p></li>
+<li><p><strong>Sketchbooks</strong></p>
+<p>A space for “sketching out” ideas or conceptual designs before formal documentation. This section is intentionally unstructured to encourage open exploration.</p></li>
+</ul>
+</section>
+<section id="version-control" class="level2">
+<h2 class="anchored" data-anchor-id="version-control">Version Control</h2>
+<p>Version control is a core component of the Luma ecosystem and is managed through GitHub, which serves as the central platform for tracking both Quarto based Development Reference and Luma Geospatial Engine code implementation. GitHub provides a transparent and traceable environment for managing changes to code and documentation over time. Contributors create a dedicated branch for each feature, fix, or documentation update. Once the work is complete, changes are submitted to the main branch through a pull request. Each pull-request is reviewed and approved before merging to ensure quality control and alignment between the development reference and the geospatial engine.</p>
+<section id="repositories" class="level3">
+<h3 class="anchored" data-anchor-id="repositories">Repositories</h3>
+<ol type="1">
+<li><p>There are two main repositories currently operating:</p>
+<ul>
+<li><a href="https://github.com/epistem-io/luma-stack">luma-stack</a>: This repository is used to host Luma Geospatial Engine Python package. To contribute to this repository, please refer to <code>README.md</code> in this repository for detailed instructions on setting up a developer environment and configuring your local machine.</li>
+<li><a href="https://github.com/epistem-io/luma-dr">luma-dr</a>: This repository hosts Luma Development Reference. Contributions follow this workflow:
+<ol type="1">
+<li>Clone the repository to your local machine.</li>
+<li>Create a new branch for your changes.</li>
+<li>Edit the relevant <code>.qmd</code> files to implement your updates.</li>
+<li>Document your modifications in the Braindump under the “Work in Progress” section.</li>
+<li>Test your changes by rendering the Quarto book locally to ensure correctness.</li>
+<li>Commit and push your changes to your branch.</li>
+<li>Submit a pull request for review. All changes must be merged via pull request.</li>
+<li>Proposed changes will be discussed, and once approved, merged into the main branch. Your feature branch will then be deleted.</li>
+</ol></li>
+</ul></li>
+<li><p>If a new repository is needed (e.g., for an experimental module, plugin, or related service), please consult with an Epistem admin before proceeding.</p></li>
+</ol>
+</section>
+<section id="branches" class="level3">
+<h3 class="anchored" data-anchor-id="branches">Branches</h3>
+<ol type="1">
+<li><p>Every repository should at least have one <code>main</code> branch. This branch represents the most up-to-date and stable version of the project.</p></li>
+<li><p>A <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule">branch protection</a> is targeted for the <code>main</code> branch. This means contributors cannot directly make changes to the <code>main</code> branch. Instead, all updates must go through a pull request (PR) process to ensure the code is reviewed and tested before merging. The branch protection rules are as the following:</p>
+<ul>
+<li>Require a pull-request before merging (please refer to the <strong>Pull-Requests (PRs)</strong> section in this page for more details)</li>
+<li>Require at least one approval before merging.</li>
+</ul></li>
+<li><p>Each contributor should create a personal working branch from the <code>main</code> branch when developing new features or fixes. Once the work is complete, open a pull request to propose merging those changes into the <code>main</code> branch, unless there are circumstances where new branch can be created from another feature branch if the work is closely related.</p></li>
+<li><p>Branch naming convention to specify the specific type of a contribution should be further discussed (e.g., <code>feature/</code>, <code>bugfix/</code>)</p></li>
+</ol>
+</section>
+<section id="pull-requests-prs" class="level3">
+<h3 class="anchored" data-anchor-id="pull-requests-prs">Pull-Requests (PRs)</h3>
+<ol type="1">
+<li><p>All contributions should be submitted through a pull request (PR) from your own branch. A PR is a formal request for your changes to be reviewed and merged into the <code>main</code> branch.</p></li>
+<li><p>Keep a PR focused on a specific topic. This specific topic should also correspond to a task in the <strong>Work in Progress</strong> list in Notion. To help identify the task, name the PR title accordingly with what is written in the <strong>Work in Progress</strong> task list.</p></li>
+<li><p><em>Only for <code>luma-stack</code> and <code>luma-dr</code> repository</em>: when an update in one repository depends on or affects the other, link the related PRs in their descriptions. For example, if a <code>luma-stack</code> update requires changes in <code>luma-dr</code>, include a link to the corresponding PR in each repository to maintain traceability.</p></li>
+<li><p>As required by the branch protection rules, every PR must receive at least one approval before merging. This approval should come from an Epistem admin. You may also request additional reviewers for feedback.</p></li>
+<li><p>Reviewers should check for correctness, clarity, performance, and proper documentation. Use GitHub’s review options:</p>
+<ul>
+<li>Comment: suggest improvements</li>
+<li>Request changes: block merge until issues are resolved</li>
+<li>Approve: accept the PR as ready to merge</li>
+</ul></li>
+<li><p>The PR title should reflect the main change made. This title will be used as the commit message when the PR is merged into the main branch.</p></li>
+</ol>
+</section>
+<section id="contributors-roles" class="level3">
+<h3 class="anchored" data-anchor-id="contributors-roles">Contributor’s Roles</h3>
+<ol type="1">
+<li><p>Only members of the Epistem consortium are authorized contributors to these repositories.</p></li>
+<li><p>There are three different roles set in the <a href="https://github.com/epistem-io">epistem-io</a> organization, each with different levels of access:</p>
+<ul>
+<li>Admin: has full control of repositories (e.g., create/delete repositories, manage access, merge pull requests).</li>
+<li>Manage: can review and approve contributions, manage issues, and organize repository settings.</li>
+<li>Write: can create branches, push code, and submit pull requests for review.</li>
+</ul>
+<p>Contributors should know their assigned role before making any changes to ensure proper permissions are in place.</p></li>
+</ol>
+</section>
+<section id="security-and-secrets" class="level3">
+<h3 class="anchored" data-anchor-id="security-and-secrets">Security and Secrets</h3>
+<p><strong>Never commit secrets</strong> such as passwords, access tokens, or API keys. Add <code>.gitignore</code> file to prevent private files from being accidentally uploaded.</p>
+</section>
+<section id="licensing" class="level3">
+<h3 class="anchored" data-anchor-id="licensing">Licensing</h3>
+<p>To be developed. A standardized licensing framework will be provided to ensure consistent open-source and internal usage across repositories.</p>
+</section>
+<section id="releases" class="level3">
+<h3 class="anchored" data-anchor-id="releases">Releases</h3>
+<p>To be developed. The release process defines how stable versions of Luma tools and documentation are packaged, tagged, and shared. Releases ensure that users and collaborators can always access a verified version of the software or documentation.</p>
+</section>
+</section>
+<section id="the-development-reference" class="level2">
+<h2 class="anchored" data-anchor-id="the-development-reference">The Development Reference</h2>
+<p>The development reference is dedicated as a platform for mainly two purposes:</p>
+<ol type="1">
+<li><strong>Formalized the decision made in the Braindump.</strong> All discussions’ results that were made in the Braindump are documented accordingly, so that all developments made for the Code Implementation are well-tracked.</li>
+<li><strong>Facilitate the development of Luma’s technical documentation for end-users.</strong> With the use of the development reference as a structured documentation of Luma’s development, this documentation can also be a starting point to create Luma’s technical documentation for end-users in the future, with reduced effort.</li>
+</ol>
+<section id="writing-guidelines-for-the-development-reference" class="level3">
+<h3 class="anchored" data-anchor-id="writing-guidelines-for-the-development-reference">Writing Guidelines for the Development Reference</h3>
+<ul>
+<li><p>The development reference includes several pages, each serving a different thematic purpose in Luma technology</p></li>
+<li><p>Each of the pages is written in the following structure:</p>
+<ol type="1">
+<li><strong>Title of the page</strong></li>
+<li><strong>Input</strong>: a list of input data needed for the related process in the related page. The inputs are divided into:
+<ul>
+<li>User’s Input: list of inputs provided by Luma’s users.</li>
+<li>Input from External Sources: list of inputs received from sources other than Luma’s user.</li>
+<li>Input from Other Modules: list of inputs from other modules in Luma.</li>
+</ul></li>
+<li><strong>Output</strong>: list of expected output from the process defined in the page.</li>
+<li><strong>Process</strong>: a detailed step-by-step the execution logic of the functionality described on the page. The process should be defined into the following sub-headings:
+<ul>
+<li><strong>Step</strong>: a step represents a distinct change in system state or responsibility. A new step must be introduced when:
+<ul>
+<li>ownership shifts (e.g.&nbsp;from user action to system execution, or between modules), or</li>
+<li>a new input set is consumed, or</li>
+<li>an intermediate output is produced that is required by subsequent logic.</li>
+</ul></li>
+<li><strong>Sub-step</strong>: a sub-step represents an atomic action required to complete a step. Sub-steps must not introduce new inputs or outputs beyond those defined for the parent step.
+<ul>
+<li><strong>Luma User Journey</strong>: the description of the processes that occur in the user interface. This part is equivalent to the “User Journey” in the Visio workflow diagram.
+<ol type="1">
+<li>An error notification should be written in the <code>callout-important</code> block type with the title “Error Handling Notification”.</li>
+<li>A success notification should be written in the <code>callout-note</code> block type with the title “Success Notification”.</li>
+</ol></li>
+<li><strong>Luma Geospatial Engine</strong>: the description of the processes that occur in the back-end part. This part is equivalent to the “System Response” in the Visio workflow diagram.
+<ol type="1">
+<li>The defined function of the related process in the sub-step should be written in the <code>callout-tip</code> block type with the title “Related Function”.</li>
+</ol></li>
+</ul></li>
+</ul></li>
+</ol></li>
+<li><p>Write the Development Reference using clear and easy-to-understand wording that can be understood by audiences with different levels of technical expertise. Avoid technical jargon where possible while still ensuring that all critical elements of the process are clearly and sufficiently described.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When writing descriptions of a process, make sure to include all the crucial steps that need to be taken in the related process.</p>
+</div>
+</div></li>
+</ul>
+</section>
+</section>
+<section id="python-method-writing-convention" class="level2">
+<h2 class="anchored" data-anchor-id="python-method-writing-convention">Python Method Writing Convention</h2>
+<p>To be developed</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="About Luma">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">About Luma</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./testing_guidelines.html" class="pagination-link" aria-label="Testing Guideline for Developers">
+        <span class="nav-page-text">Testing Guideline for Developers</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
