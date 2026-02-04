@@ -1,0 +1,168 @@
+# Thematic Accuracy Assessment {#sec-module-7}
+
+# Module Overview {.unnumbered}
+
+This module performs a comprehensive thematic accuracy assessment of the land cover map using ground reference data. It includes data verification, upload/validation of test data, accuracy matrix calculation (OA, Kappa, PA, UA), confidence intervals, F1-scores, and formatted summary reports for display.
+
+# Input {.unnumbered}
+
+| Name of input       | Input type               | Details              |
+|---------------------|--------------------------|----------------------|
+| Validation map      | User's input             | In shapefile format. |
+| Classified LULC map | Input from Other Modules | Module 6             |
+
+# Output {.unnumbered}
+
+-   Confusion matrix.
+-   Thematic accuracy metrics: Overall Accuracy (OA), Kappa Coefficient, Producer's Accuracy (PA), User's Accuracy (UA).
+
+# Process {.unnumbered}
+
+## Checking Prerequisites from Previous Modules {#sec-checking-prerequisites}
+
+This is a part of **System Response 7.1: Verification data**
+
+### Checking Prerequisites from Previous Modules
+
+**Luma User Journey**
+
+1.  The user is displayed a verification of the required inputs stored in the system.
+
+    ::: callout-important
+    ## Error Handling Notification
+
+    This module cannot be accessed if the system is missing the required inputs from the Input from Other Modules.
+    :::
+
+**Luma Geospatial Engine**
+
+1.  The system validates availability of the required inputs.
+
+## Thematic Accuracy Assessment {#sec-thematic-accuracy-assessment}
+
+### Uploading the Validation Map
+
+**Luma User Journey**
+
+This is a part of **User Jorney 7.2 Upload data**
+
+1.  The user is prompted to upload the validation map in a `.zip` file. The user is reminded that the validation map should have the same ID class as the one used for the classification.
+
+    ::: callout-note
+    ## Success Notification
+
+    The system shows a confirmation that the validation data has been validated.
+    :::
+
+    ::: callout-important
+    ## Error Handling Notification
+
+    The system shows an error message if the uploaded validation map fails the validation process.
+    :::
+
+2.  The system displays the uploaded validation map on a canvas map along with the tabular data.
+
+**Luma Geospatial Engine**
+
+1.  The system verifies if the `.shp` of the validation map is the uploaded inside the `.zip` file.
+
+    ::: callout-important
+    ## Error Handling Notification
+
+    The system provides an error notification if the `.shp` file is not found inside the `.zip` file.
+    :::
+
+2.  The system conducts geometry fixes on the uploaded validation map.
+
+    ::: callout-tip
+    ## Related Function
+
+    `input_utils.shapefile_validator.validate_and_fix_geometry():`to validate and fix geometries issues.
+    :::
+
+    ::: callout-important
+    ## Error Handling Notification
+
+    An error message is displayed if the system failed to run `validate_and_fix_geometry()`.
+    :::
+
+3.  The system converts the validation map from `.gdf` data into Earth Engine Feature Collection format
+
+    ::: callout-tip
+    ## Related Function
+
+    `input_utils.shapefile_validator.convert_roi_gdf()`: to convert geodataframe into EE Feture Collection. The supported multi-geometries type for this conversions are MultiPoint and MultiPolygon.
+    :::
+
+    ::: callout-important
+    ## Error Handling Notification
+
+    An error message is displayed if the system failed to run `convert_roi_gdf()`.
+    :::
+
+### Starting the thematic accuracy assessment
+
+**Luma User Journey**
+
+This is a part of **User Journey 7.3: Thematic accuracy assessment**
+
+1.  The user is prompted to fill in the parameters for the thematic accuracy assessment, including specifying the column that refers to the LULC ID class and the pixel size of the classified LULC map.
+
+2.  The user can optionally set the confidence interval for the thematic accuracy assessment.
+
+3.  The user is prompted to start the thematic accuracy assessment process.
+
+    ::: callout-important
+    ## Error Handling Notification
+
+    The system shows an error message if the system fails to run the thematic accuracy assessment.
+    :::
+
+**Luma Geospatial Engine**
+
+This is a part of **System Response 7.3: Thematic accuracy assessment**
+
+1.  The system performs a thematic accuracy assessment by validating inputs, sampling the classified LULC map at reference points.
+
+    ::: callout-tip
+    ## Related Functions
+
+    `thematic_assessment.Thematic_Accuracy_Assessment.validate_inputs()`: checks whether the classified LULC map, validation map, LULC ID class field, and pixel size parameter meet the required conditions before the assessment runs. This function is used in `run_accuracy_assessment()`.
+
+    `thematic_assessment.Thematic_Accuracy_Assessment._extract_confusion_matrix_data()`: extracts overall accuracy, kappa, per-class accuracies, and the confusion matrix array from an `ee.ConfusionMatrix` object. This function is used in `run_accuracy_assessment()`.
+
+    `thematic_assessment.Thematic_Accuracy_Assessment._calculate_confidence_interval()`: Computes the confidence interval for overall accuracy using a normal approximation based on the number of correct and total samples. This function is used in `run_accuracy_assessment()`.
+
+    `thematic_assessment.Thematic_Accuracy_Assessment._calculate_f1_scores()`: Calculates the F1 score for each class using the producer's and user's accuracy values. This function is used in `run_accuracy_assessment()`.
+
+    `thematic_assessment.Thematic_Accuracy_Assessment.run_accuracy_assessment()`: Executes the full thematic accuracy workflow, including validation, sampling (`sampleRegions()`), metric extraction (`errorMatrix()`), confidence interval calculation, and compilation of final results.
+    :::
+
+### Reviewing the thematic accuracy result
+
+**Luma User Journey**
+
+This is a part of **User Journey 7.4: Preview thematic accuracy result**
+
+1.  The system displays the overall accuracy metrics result:
+
+    -   **Overall Accuracy (OA)**: Percentage of correctly classified validation samples
+    -   **Kappa Coefficient**: Agreement beyond chance, accounting for class distribution
+    -   **Confidence interval at 95%**: The lower and upper bounds that describe the uncertainty range of the overall accuracy estimate at the 95% confidence level
+    -   **Validation map number**: The total number of validation samples used in the thematic accuracy assessment
+
+2.  The system displays the accuracy metrics result on class-level:
+
+    -   **Producer's Accuracy**: Measure of classification completeness (1 - omission error)
+    -   **User's Accuracy**: Measure of classification reliability (1 - commission error)
+    -   **F1 score**: Summarizes Producer's and User's Accuracy metrics
+
+3.  The system displays the confusion matrix.
+
+4.  The user is offered the option to download the overall accuracy metrics result summary or the class-level accuracy result in a `.csv` format.
+
+5.  The user is prompted to return to [Module 6](@sec-module-6) to improve the model classification quality.
+
+**Luma Geospatial Engine**
+
+This sub-step does not involve any operations from Luma Geospatial Engine.
